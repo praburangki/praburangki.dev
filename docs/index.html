@@ -22,7 +22,12 @@
       background: #fff;
       cursor: pointer;
     }
-    video { width: min(90vw, 800px); aspect-ratio: 16/9; border: 0; background: #000; }
+    video {
+      width: min(90vw, calc(90vh * 9 / 16));
+      aspect-ratio: 9 / 16;
+      object-fit: contain;
+      background: #000;
+    }
     .hidden { display: none; }
   </style>
 </head>
