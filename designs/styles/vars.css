@@ -1,0 +1,279 @@
+/**
+ * Colors: Palette
+ *
+ * The primitive colors used for accent colors. These colors are referenced
+ * by functional colors such as "Text", "Background", or "Brand".
+ *
+ * Each colors have exact same color scale system with 3 levels of solid
+ * colors with different brightness, and 1 soft color.
+ * 
+ * - `XXX-1`: The most solid color used mainly for colored text. It must
+ *   satisfy the contrast ratio against when used on top of `XXX-soft`.
+ *
+ * - `XXX-2`: The color used mainly for hover state of the button.
+ *
+ * - `XXX-3`: The color for solid background, such as bg color of the button.
+ *    It must satisfy the contrast ratio with pure white (#ffffff) text on
+ *    top of it.
+ *
+ * - `XXX-soft`: The color used for subtle background such as custom container
+ *    or badges. It must satisfy the contrast ratio when putting `XXX-1` colors
+ *    on top of it.
+ *
+ *    The soft color must be semi transparent alpha channel. This is crucial
+ *    because it allows adding multiple "soft" colors on top of each other
+ *    to create a accent, such as when having inline code block inside
+ *    custom containers.
+ * -------------------------------------------------------------------------- */
+
+ :root {
+  --pr-c-gray-1: #dddde3;
+  --pr-c-gray-2: #e4e4e9;
+  --pr-c-gray-3: #ebebef;
+  --pr-c-gray-soft: rgba(142, 150, 170, 0.14);
+
+  --pr-c-indigo-1: #3451b2;
+  --pr-c-indigo-2: #3a5ccc;
+  --pr-c-indigo-3: #5672cd;
+  --pr-c-indigo-soft: rgba(100, 108, 255, 0.14);
+
+  --pr-c-green-1: #18794e;
+  --pr-c-green-2: #299764;
+  --pr-c-green-3: #30a46c;
+  --pr-c-green-soft: rgba(16, 185, 129, 0.14);
+
+  --pr-c-yellow-1: #915930;
+  --pr-c-yellow-2: #946300;
+  --pr-c-yellow-3: #9f6a00;
+  --pr-c-yellow-soft: rgba(234, 179, 8, 0.14);
+
+  --pr-c-red-1: #b8272c;
+  --pr-c-red-2: #d5393e;
+  --pr-c-red-3: #e0575b;
+  --pr-c-red-soft: rgba(244, 63, 94, 0.14);
+
+  --pr-c-sponsor: #db2777;
+}
+
+.dark {
+  --pr-c-gray-1: #515c67;
+  --pr-c-gray-2: #414853;
+  --pr-c-gray-3: #32363f;
+  --pr-c-gray-soft: rgba(101, 117, 133, 0.16);
+
+  --pr-c-indigo-1: #a8b1ff;
+  --pr-c-indigo-2: #5c73e7;
+  --pr-c-indigo-3: #3e63dd;
+  --pr-c-indigo-soft: rgba(100, 108, 255, 0.16);
+
+  --pr-c-green-1: #3dd68c;
+  --pr-c-green-2: #30a46c;
+  --pr-c-green-3: #298459;
+  --pr-c-green-soft: rgba(16, 185, 129, 0.16);
+
+  --pr-c-yellow-1: #f9b44e;
+  --pr-c-yellow-2: #da8b17;
+  --pr-c-yellow-3: #a46a0a;
+  --pr-c-yellow-soft: rgba(234, 179, 8, 0.16);
+
+  --pr-c-red-1: #f66f81;
+  --pr-c-red-2: #f14158;
+  --pr-c-red-3: #b62a3c;
+  --pr-c-red-soft: rgba(244, 63, 94, 0.16);
+}
+
+/**
+ * Colors: Background
+ *
+ * - `bg`: The bg color used for main screen.
+ *
+ * - `bg-alt`: The alternative bg color used in places such as "sidebar",
+ *   or "code block".
+ *
+ * - `bg-elv`: The elevated bg color. This is used at parts where it "floats",
+ *   such as "dialog".
+ *
+ * - `bg-soft`: The bg color to slightly ditinguish some components from
+ *   the page. Used for things like "carbon ads" or "table".
+ * -------------------------------------------------------------------------- */
+
+:root {
+  --pr-c-bg: #ffffff;
+  --pr-c-bg-alt: #f6f6f7;
+  --pr-c-bg-elv: #ffffff;
+  --pr-c-bg-soft: #f6f6f7;
+}
+
+.dark {
+  --pr-c-bg: #1b1b1f;
+  --pr-c-bg-alt: #161618;
+  --pr-c-bg-elv: #202127;
+  --pr-c-bg-soft: #202127;
+}
+
+/**
+ * Colors: Text
+ *
+ * - `text-1`: Used for primary text.
+ *
+ * - `text-2`: Used for muted texts, such as "inactive menu" or "info texts".
+ *
+ * - `text-3`: Used for subtle texts, such as "placeholders" or "caret icon".
+ * -------------------------------------------------------------------------- */
+
+:root {
+  --pr-c-text-1: rgba(60, 60, 67);
+  --pr-c-text-2: rgba(60, 60, 67, 0.78);
+  --pr-c-text-3: rgba(60, 60, 67, 0.56);
+}
+
+.dark {
+  --pr-c-text-1: rgba(255, 255, 245, 0.86);
+  --pr-c-text-2: rgba(235, 235, 245, 0.6);
+  --pr-c-text-3: rgba(235, 235, 245, 0.38);
+}
+
+/**
+ * Colors: Function
+ *
+ * - `default`: The color used purely for subtle indication without any
+ *   special meanings attched to it such as bg color for menu hover state.
+ *
+ * - `brand`: Used for primary brand colors, such as link text, button with
+ *   brand theme, etc.
+ *
+ * - `tip`: Used to indicate useful information. The default theme uses the
+ *   brand color for this by default.
+ *
+ * - `warning`: Used to indicate warning to the users. Used in custom
+ *   container, badges, etc.
+ *
+ * - `danger`: Used to show error, or dangerous message to the users. Used
+ *   in custom container, badges, etc.
+ *
+ * To understand the scaling system, refer to "Colors: Palette" section.
+ * -------------------------------------------------------------------------- */
+
+ :root {
+  --pr-c-default-1: var(--pr-c-gray-1);
+  --pr-c-default-2: var(--pr-c-gray-2);
+  --pr-c-default-3: var(--pr-c-gray-3);
+  --pr-c-default-soft: var(--pr-c-gray-soft);
+
+  --pr-c-brand-1: var(--pr-c-indigo-1);
+  --pr-c-brand-2: var(--pr-c-indigo-2);
+  --pr-c-brand-3: var(--pr-c-indigo-3);
+  --pr-c-brand-soft: var(--pr-c-indigo-soft);
+
+  /* DEPRECATED: Use `--pr-c-brand-1` instead. */
+  --pr-c-brand: var(--pr-c-brand-1);
+
+  --pr-c-tip-1: var(--pr-c-brand-1);
+  --pr-c-tip-2: var(--pr-c-brand-2);
+  --pr-c-tip-3: var(--pr-c-brand-3);
+  --pr-c-tip-soft: var(--pr-c-brand-soft);
+
+  --pr-c-warning-1: var(--pr-c-yellow-1);
+  --pr-c-warning-2: var(--pr-c-yellow-2);
+  --pr-c-warning-3: var(--pr-c-yellow-3);
+  --pr-c-warning-soft: var(--pr-c-yellow-soft);
+
+  --pr-c-danger-1: var(--pr-c-red-1);
+  --pr-c-danger-2: var(--pr-c-red-2);
+  --pr-c-danger-3: var(--pr-c-red-3);
+  --pr-c-danger-soft: var(--pr-c-red-soft);
+}
+
+
+/**
+ * Colors: Borders
+ *
+ * - `divider`: This is used for separators. This is used to divide sections
+ *   within the same components, such as having separator on "h2" heading.
+ *
+ * - `border`: This is designed for borders on interactive components.
+ *   For example this should be used for a button outline.
+ *
+ * - `gutter`: This is used to divide components in the page. For example
+ *   the header and the lest of the page.
+ * -------------------------------------------------------------------------- */
+
+:root {
+  --pr-c-border: #c2c2c4;
+  --pr-c-divider: #e2e2e3;
+  --pr-c-gutter: #e2e2e3;
+}
+
+.dark {
+  --pr-c-border: #3c3f44;
+  --pr-c-divider: #2e2e32;
+  --pr-c-gutter: #000000;
+}
+
+/**
+ * Component: Nav
+ * -------------------------------------------------------------------------- */
+:root {
+  --pr-nav-height: 64px;
+}
+
+/**
+ * Layouts
+ * -------------------------------------------------------------------------- */
+
+:root {
+  --pr-layout-max-w: 1440px;
+}
+
+/**
+ * Component: Header Anchor
+ * -------------------------------------------------------------------------- */
+
+ :root {
+  --pr-header-anchor-symbol: '#';
+}
+
+/**
+ * Component: Code
+ * -------------------------------------------------------------------------- */
+
+:root {
+  --pr-code-line-height: 1.7;
+  --pr-code-font-size: 0.875em;
+  --pr-code-color: var(--pr-c-brand-1);
+  --pr-code-link-color: var(--pr-c-brand-1);
+  --pr-code-link-hover-color: var(--pr-c-brand-2);
+  --pr-code-bg: var(--pr-c-default-soft);
+
+  --pr-code-block-color: var(--pr-c-text-2);
+  --pr-code-block-bg: #292b30;
+  --pr-code-block-divider-color: var(--pr-c-gutter);
+
+  --pr-code-lang-color: var(--pr-c-text-3);
+
+  --pr-code-line-highlight-color: var(--pr-c-default-soft);
+  --pr-code-line-number-color: var(--pr-c-text-3);
+
+  --pr-code-line-diff-add-color: var(--pr-c-green-soft);
+  --pr-code-line-diff-add-symbol-color: var(--pr-c-green-1);
+
+  --pr-code-line-diff-remove-color: var(--pr-c-red-soft);
+  --pr-code-line-diff-remove-symbol-color: var(--pr-c-red-1);
+
+  --pr-code-line-warning-color: var(--pr-c-yellow-soft);
+  --pr-code-line-error-color: var(--pr-c-red-soft);
+
+  --pr-code-copy-code-border-color: var(--pr-c-divider);
+  --pr-code-copy-code-bg: var(--pr-c-bg-soft);
+  --pr-code-copy-code-hover-border-color: var(--pr-c-divider);
+  --pr-code-copy-code-hover-bg: var(--pr-c-bg);
+  --pr-code-copy-code-active-text: var(--pr-c-text-2);
+  --pr-code-copy-copied-text-content: 'Copied';
+
+  --pr-code-tab-divider: var(--pr-code-block-divider-color);
+  --pr-code-tab-text-color: var(--pr-c-text-2);
+  --pr-code-tab-bg: var(--pr-code-block-bg);
+  --pr-code-tab-hover-text-color: var(--pr-c-text-1);
+  --pr-code-tab-active-text-color: var(--pr-c-text-1);
+  --pr-code-tab-active-bar-color: var(--pr-c-brand-1);
+}
