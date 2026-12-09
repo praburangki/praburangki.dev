@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>A gift for you</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: #111;
+      color: #fff;
+      font-family: system-ui, sans-serif;
+    }
+    button {
+      font-size: 1.5rem;
+      padding: 1rem 1.5rem;
+      border: 0;
+      border-radius: 999px;
+      background: #fff;
+      cursor: pointer;
+    }
+    video { width: min(90vw, 800px); aspect-ratio: 16/9; border: 0; background: #000; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <button id="claim" type="button">Claim your gift</button>
+  <video
+    id="video"
+    class="hidden"
+    controls
+    playsinline
+    title="Your gift"
+  ></video>
+  <script>
+    document.getElementById("claim").addEventListener("click", () => {
+      const video = document.getElementById("video");
+      video.src = "gift.mp4";
+      video.classList.remove("hidden");
+      video.play();
+      document.getElementById("claim").classList.add("hidden");
+    });
+  </script>
+</body>
+</html>
